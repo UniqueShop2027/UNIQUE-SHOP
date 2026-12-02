@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UNIQUE SHOP — বাংলাদেশের অনলাইন শপ">
+<title>UNIQUE SHOP | Everything You Need</title>
+<style>
+:root{--ink:#17202a;--muted:#667085;--brand:#5b42d6;--brand2:#f0edff;--line:#e8eaf0;--bg:#f7f8fc;--white:#fff;--green:#16834b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#17152b;color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:25px;letter-spacing:1px}.logo span{color:#b9aaff}.tag{font-size:12px;color:#d5d0f4}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--brand);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#ece9ff;color:#34228f}button.dark{background:#29263d}
+.hero{padding:42px 5%;background:linear-gradient(115deg,#eeeaff,#fff 65%);display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:0 0 12px}.hero p{color:var(--muted);max-width:560px}
+.hero-art{border-radius:24px;background:#292347;color:white;padding:30px;text-align:center;min-height:180px;display:grid;place-content:center}.hero-art strong{font-size:30px}.hero-art span{color:#c9bdff}
+main{max-width:1180px;margin:auto;padding:28px 5% 60px}.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d9dce5;border-radius:9px;font:inherit;background:white}
+.search{max-width:330px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filters button{background:#fff;color:#45415d;border:1px solid var(--line)}.filters button.active{background:var(--brand);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.photo{height:160px;background:linear-gradient(135deg,#eeebff,#f8f7ff);display:grid;place-items:center;font-size:56px}.product-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.product h3{font-size:16px;margin:0}.price{font-weight:800;color:var(--brand);font-size:18px}.muted{color:var(--muted);font-size:13px}.product button{margin-top:auto}
+.section-title{margin:28px 0 14px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}
+.cart-line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:9px 0}.hidden{display:none!important}.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.notice{background:#fff8df;border:1px solid #f3df9b;padding:12px;border-radius:10px;color:#624b0b;font-size:13px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:14px 4%}.hero{padding:30px 5%}main{padding:22px 4%}.grid{gap:10px}.photo{height:125px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.search{max-width:none;width:100%}nav{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="logo">UNIQUE <span>SHOP</span></div><div class="tag">EVERYTHING YOU NEED</div></div>
+ <nav><a href="#products">পণ্য</a><a href="#order">অর্ডার</a><a href="#admin">অ্যাডমিন</a><button class="secondary" onclick="showCart()">কার্ট (<span id="cartCount">0</span>)</button></nav>
+</header>
+<section class="hero">
+ <div><div class="tag" style="color:#5b42d6;font-weight:800">WELCOME TO UNIQUE SHOP</div><h1>আপনার পছন্দের সবকিছু, এক জায়গায়।</h1><p>বাংলাদেশজুড়ে সহজ অনলাইন শপিং। পণ্য দেখুন, কার্টে যোগ করুন এবং অর্ডার ফর্ম পূরণ করুন।</p><a href="#products"><button>এখনই কেনাকাটা করুন</button></a></div>
+ <div class="hero-art"><strong>UNIQUE SHOP</strong><span>Your World, Your Shopping.</span><div style="font-size:48px;margin-top:12px">🛍️</div></div>
+</section>
+<main>
+ <section id="products">
+  <div class="toolbar"><div><h2 style="margin:0">আমাদের পণ্য</h2><div class="muted">নমুনা পণ্য — অ্যাডমিন থেকে পরিবর্তন করুন</div></div><input class="search" id="search" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()"></div>
+  <div class="filters" id="filters"></div><div class="grid" id="productGrid"></div>
+ </section>
+ <section class="panel hidden" id="cartPanel"><div class="toolbar"><h2 style="margin:0">আপনার কার্ট</h2><button class="secondary" onclick="hideCart()">বন্ধ করুন</button></div><div id="cartItems"></div><h3 id="cartTotal"></h3><button onclick="document.querySelector('#order').scrollIntoView({behavior:'smooth'})">অর্ডার ফর্মে যান</button></section>
+ <section id="order" class="panel">
+  <h2>অর্ডার ফর্ম</h2><p class="muted">কার্টে পণ্য যোগ করে নিচের তথ্য পূরণ করুন।</p>
+  <form id="orderForm" class="form-grid">
+   <div class="field"><label>আপনার নাম *</label><input name="name" required placeholder="সম্পূর্ণ নাম"></div>
+   <div class="field"><label>মোবাইল নম্বর *</label><input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
+   <div class="field full"><label>সম্পূর্ণ ঠিকানা *</label><textarea name="address" required rows="2" placeholder="বাড়ি, রোড, এলাকা, জেলা"></textarea></div>
+   <div class="field"><label>পেমেন্ট পদ্ধতি</label><select name="payment"><option>ক্যাশ অন ডেলিভারি</option><option>অন্যান্য (দোকান নিশ্চিত করবে)</option></select></div>
+   <div class="field"><label>অতিরিক্ত নির্দেশনা</label><input name="note" placeholder="ঐচ্ছিক"></div>
+   <div class="field full"><div id="orderSummary" class="muted">কার্টে এখনো কোনো পণ্য নেই।</div><button type="submit">অর্ডার জমা দিন</button></div>
+  </form>
+  <div class="notice">ডেমো সংস্করণ: অর্ডার এই ব্রাউজারের ডিভাইসেই সংরক্ষিত হবে। বাস্তবে কাস্টমারের অর্ডার আপনার কাছে পৌঁছাতে অনলাইন ডেটাবেস/ব্যাকএন্ড সংযোগ করতে হবে।</div>
+ </section>
+ <section id="admin" class="panel">
+  <h2>অ্যাডমিন প্যানেল</h2><p class="muted">পণ্য ও অর্ডার পরিচালনার ডেমো প্যানেল।</p>
+  <div id="adminLogin"><div class="field" style="max-width:300px"><label>ডেমো পাসওয়ার্ড</label><input id="adminPass" type="password" placeholder="unique123"><button onclick="login()">লগইন</button></div></div>
+  <div id="adminArea" class="hidden">
+   <div class="admin-tools"><button onclick="logout()" class="secondary">লগআউট</button><button onclick="exportOrders()" class="dark">অর্ডার CSV ডাউনলোড</button></div>
+   <h3>নতুন পণ্য যোগ করুন</h3>
+   <form id="productForm" class="form-grid">
+    <div class="field"><label>পণ্যের নাম</label><input name="name" required></div>
+    <div class="field"><label>দাম (৳)</label><input name="price" type="number" min="0" required></div>
+    <div class="field"><label>ক্যাটাগরি</label><input name="category" required placeholder="যেমন: পোশাক"></div>
+    <div class="field"><label>ইমোজি / ছবি চিহ্ন</label><input name="emoji" placeholder="🛍️"></div>
+    <div class="field full"><label>বিবরণ</label><input name="description"></div>
+    <div class="field full"><button>পণ্য যোগ করুন</button></div>
+   </form>
+   <h3>পণ্যের তালিকা</h3><div id="adminProducts"></div>
+   <h3>গ্রহণ করা অর্ডার</h3><div id="adminOrders"></div>
+   <div class="notice">ডেমো পাসওয়ার্ডটি প্রকাশ্য এবং নিরাপদ নয়। লাইভ সাইটে অবশ্যই সার্ভার-ভিত্তিক নিরাপদ লগইন ব্যবহার করতে হবে।</div>
+  </div>
+ </section>
+</main>
+<footer>© <span id="year"></span> UNIQUE SHOP · Your World, Your Shopping.</footer>
+<script>
+const starter=[
+ {id:1,name:"ক্যাজুয়াল টি-শার্ট",price:650,category:"পোশাক",emoji:"👕",description:"আরামদায়ক দৈনন্দিন পোশাক"},
+ {id:2,name:"স্টাইলিশ ব্যাকপ্যাক",price:1200,category:"ব্যাগ",emoji:"🎒",description:"দৈনন্দিন ব্যবহারের জন্য"},
+ {id:3,name:"স্মার্ট ওয়াচ",price:1850,category:"ইলেকট্রনিক্স",emoji:"⌚",description:"আধুনিক ডিজাইনের ঘড়ি"},
+ {id:4,name:"হোম ডেকর ল্যাম্প",price:950,category:"ঘর সাজানো",emoji:"💡",description:"ঘরের সৌন্দর্য বাড়াতে"}
+];
+let products=JSON.parse(localStorage.getItem("unique_products")||"null")||starter;
+let cart=[];
+const money=n=>"৳"+Number(n).toLocaleString("en-BD");
+function saveProducts(){localStorage.setItem("unique_products",JSON.stringify(products))}
+function renderProducts(){
+ const q=(document.getElementById("search").value||"").toLowerCase();
+ const cats=["সব",...new Set(products.map(p=>p.category))];
+ document.getElementById("filters").innerHTML=cats.map(c=>`<button class="${(window.activeCat||"সব")===c?"active":""}" onclick="activeCat=${JSON.stringify(c)};renderProducts()">${c}</button>`).join("");
+ const list=products.filter(p=>(window.activeCat||"সব")==="সব"||p.category===window.activeCat).filter(p=>(p.name+" "+p.category).toLowerCase().includes(q));
+ document.getElementById("productGrid").innerHTML=list.map(p=>`<article class="product"><div class="photo">${safe(p.emoji||"🛍️")}</div><div class="product-body"><h3>${safe(p.name)}</h3><div class="muted">${safe(p.description||"")}</div><div class="price">${money(p.price)}</div><button onclick="addCart(${p.id})">কার্টে যোগ করুন</button></div></article>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addCart(id){let p=products.find(x=>x.id===id);let line=cart.find(x=>x.id===id);line?line.qty++:cart.push({...p,qty:1});updateCart()}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.map(x=>`<div class="cart-line"><span>${safe(x.name)} × ${x.qty}</span><strong>${money(x.price*x.qty)}</strong></div>`).join("")||"কার্ট খালি";let total=cart.reduce((s,x)=>s+x.price*x.qty,0);document.getElementById("cartTotal").textContent="মোট: "+money(total);document.getElementById("orderSummary").textContent=cart.length?cart.map(x=>`${x.name} × ${x.qty}`).join(" · ")+" | মোট "+money(total):"কার্টে এখনো কোনো পণ্য নেই।"}
+function showCart(){document.getElementById("cartPanel").classList.remove("hidden");document.getElementById("cartPanel").scrollIntoView({behavior:"smooth"})}
+function hideCart(){document.getElementById("cartPanel").classList.add("hidden")}
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("আগে কার্টে পণ্য যোগ করুন।");return}let f=new FormData(e.target);let order={date:new Date().toLocaleString("bn-BD"),name:f.get("name"),phone:f.get("phone"),address:f.get("address"),payment:f.get("payment"),note:f.get("note"),items:cart.map(x=>({name:x.name,qty:x.qty,price:x.price})),total:cart.reduce((s,x)=>s+x.price*x.qty,0)};let orders=JSON.parse(localStorage.getItem("unique_orders")||"[]");orders.push(order);localStorage.setItem("unique_orders",JSON.stringify(orders));alert("ডেমো অর্ডার সংরক্ষিত হয়েছে। লাইভ অর্ডার পেতে সাইটে ব্যাকএন্ড যুক্ত করতে হবে।");cart=[];updateCart();e.target.reset();if(!document.getElementById("adminArea").classList.contains("hidden"))renderAdmin()});
+function login(){if(document.getElementById("adminPass").value==="unique123"){document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");renderAdmin()}else alert("পাসওয়ার্ড সঠিক নয়")}
+function logout(){document.getElementById("adminArea").classList.add("hidden");document.getElementById("adminLogin").classList.remove("hidden");document.getElementById("adminPass").value=""}
+document.getElementById("productForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target);products.push({id:Date.now(),name:f.get("name"),price:Number(f.get("price")),category:f.get("category"),emoji:f.get("emoji")||"🛍️",description:f.get("description")});saveProducts();e.target.reset();renderProducts();renderAdmin()});
+function delProduct(id){if(confirm("এই পণ্যটি মুছবেন?")){products=products.filter(p=>p.id!==id);saveProducts();renderProducts();renderAdmin()}}
+function renderAdmin(){document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="cart-line"><span>${safe(p.name)} — ${money(p.price)}</span><button class="secondary" onclick="delProduct(${p.id})">মুছুন</button></div>`).join("")||"পণ্য নেই";let orders=JSON.parse(localStorage.getItem("unique_orders")||"[]");document.getElementById("adminOrders").innerHTML=orders.map((o,i)=>`<div class="panel"><strong>অর্ডার #${i+1} · ${safe(o.name)}</strong><div class="muted">${safe(o.phone)} · ${safe(o.address)}</div><div>${o.items.map(x=>safe(x.name)+" × "+x.qty).join(", ")}</div><strong>${money(o.total)}</strong><div class="muted">${safe(o.payment)} · ${safe(o.date)}</div></div>`).join("")||"এখনো কোনো অর্ডার নেই"}
+function exportOrders(){let data=JSON.parse(localStorage.getItem("unique_orders")||"[]");let csv="Name,Phone,Address,Items,Total,Date\n"+data.map(o=>[o.name,o.phone,o.address,o.items.map(x=>x.name+" x"+x.qty).join("; "),o.total,o.date].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="uniq-shop-orders.csv";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
+</body></html>
